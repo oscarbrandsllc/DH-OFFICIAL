@@ -23,6 +23,7 @@ function showLegend(){ try{ document.getElementById('legend-section')?.classList
         const depthChartViewBtn = document.getElementById('depthChartViewBtn');
         const viewControls = document.getElementById('view-controls');
         const positionalFiltersContainer = document.getElementById('positional-filters');
+        const clearFiltersButton = document.getElementById('clearFiltersButton');
         const tradeSimulator = document.getElementById('tradeSimulator');
         const mainContent = document.getElementById('content');
         const pageType = document.body.dataset.page || 'welcome';
@@ -170,6 +171,7 @@ function showLegend(){ try{ document.getElementById('legend-section')?.classList
             positionalViewBtn?.addEventListener('click', () => setRosterView('positional'));
             depthChartViewBtn?.addEventListener('click', () => setRosterView('depth'));
             positionalFiltersContainer?.addEventListener('click', handlePositionFilter);
+            clearFiltersButton?.addEventListener('click', handleClearFilters);
         }
         
         // --- Initialization ---
@@ -440,6 +442,12 @@ function showLegend(){ try{ document.getElementById('legend-section')?.classList
 
 
         // --- Position Filter Logic ---
+        function handleClearFilters() {
+            state.activePositions.clear();
+            updatePositionFilterButtons();
+            renderAllTeamData(state.currentTeams);
+        }
+
         function handlePositionFilter(e) {
             if (e.target.tagName !== 'BUTTON') return;
             const btn = e.target;
