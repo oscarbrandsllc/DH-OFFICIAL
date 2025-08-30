@@ -63,20 +63,23 @@
 <button id="positionalViewBtn">Positional</button>
 <button id="depthChartViewBtn">Lineup</button>
 </div>
-<button id="analyzeLeagueButton" class="control-button">LG-Analyzer</button>
+<button id="analyzeLeagueButton">LG-Analyzer</button>
 </div>
-<div class="header-row">
-<div id="positional-filters">
-<button class="filter-btn" data-position="QB">QB</button>
-<button class="filter-btn" data-position="RB">RB</button>
-<button class="filter-btn" data-position="WR">WR</button>
-<button class="filter-btn" data-position="TE">TE</button>
-<button class="filter-btn" data-position="FLX">FLX</button>
-</div>
-<div class="compare-controls">
-<button class="control-button" disabled="" id="compareButton">Preview</button>
-<button class="control-button-subtle hidden" id="clearCompareButton">Clear</button>
-</div>
+<div class="header-row" id="filters-row">
+    <div class="filters-container">
+        <div id="positional-filters">
+            <button class="filter-btn" data-position="QB">QB</button>
+            <button class="filter-btn" data-position="RB">RB</button>
+            <button class="filter-btn" data-position="WR">WR</button>
+            <button class="filter-btn" data-position="TE">TE</button>
+            <button class="filter-btn" data-position="FLX">FLX</button>
+        </div>
+        <button class="control-button-subtle" id="clearFiltersButton">Clear</button>
+    </div>
+    <div class="compare-controls">
+        <button class="control-button" disabled="" id="compareButton">Preview</button>
+        <button class="control-button-subtle hidden" id="clearCompareButton">Clear</button>
+    </div>
 </div>
 </div>
 </header>
